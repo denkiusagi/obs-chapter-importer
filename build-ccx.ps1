@@ -7,7 +7,8 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $plugin = Join-Path $root "plugin"
 $dist = Join-Path $root "dist"
-$ccx = Join-Path $dist "OBSChapterImporter.ccx"
+$manifest = Get-Content -LiteralPath (Join-Path $plugin "manifest.json") -Raw | ConvertFrom-Json
+$ccx = Join-Path $dist ("OBSChapterImporter-{0}.ccx" -f $manifest.version)
 
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 if (Test-Path -LiteralPath $ccx) { Remove-Item -LiteralPath $ccx -Force }

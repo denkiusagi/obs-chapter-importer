@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OBS Chapter Importer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Adobe Clean", "Segoe UI", sans-serif;
+        font-size: 12px;
+        color: var(--uxp-host-text-color, #e0e0e0);
+        background: transparent;
+        margin: 0;
+        padding: 10px 12px;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      h1 {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+      .status {
+        font-size: 11px;
+        opacity: 0.85;
+        min-height: 14px;
+      }
+      .section {
+        border-top: 1px solid rgba(128, 128, 128, 0.35);
+        padding-top: 8px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .row label {
+        opacity: 0.9;
+      }
+      select,
+      input[type="checkbox"] {
+        accent-color: #1473e6;
+      }
+      select {
+        background: rgba(128, 128, 128, 0.12);
+        color: inherit;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        border-radius: 4px;
+        padding: 3px 6px;
+        font-size: 12px;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        flex: 1;
+        background: #1473e6;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: rgba(128, 128, 128, 0.22);
+        color: inherit;
+      }
+      button:active {
+        opacity: 0.8;
+      }
+      #log {
+        flex: 1;
+        overflow-y: auto;
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        border-radius: 4px;
+        padding: 6px;
+        font-family: Consolas, monospace;
+        font-size: 11px;
+        line-height: 1.5;
+        min-height: 80px;
+        cursor: text;
+      }
+
+      /* Force mouse text selection inside the log (the host may set
+         user-select:none on the panel). */
+      body,
+      #log,
+      #log *,
+      #status {
+        -webkit-user-select: text !important;
+        -moz-user-select: text !important;
+        user-select: text !important;
+      }
+      #log .ok {
+        color: #2eb872;
+      }
+      #log .err {
+        color: #e34850;
+      }
+      #log .info {
+        color: #7f9cff;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>OBS Chapter Importer</h1>
+    <div id="status" class="status">Initializing...</div>
+
+    <div class="section">
+      <div class="row">
+        <label for="autoWatch">Auto-watch for imported clips</label>
+        <input type="checkbox" id="autoWatch" checked />
+      </div>
+      <div class="row">
+        <label for="markerType">Marker type</label>
+        <select id="markerType">
+          <option value="Comment">Comment</option>
+          <option value="Chapter">Chapter</option>
+          <option value="Segmentation">Segmentation</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="colorIndex">Marker color</label>
+        <span style="display:flex;align-items:center;gap:6px;">
+          <span id="colorSwatch" title="Selected marker color"
+                style="display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid rgba(128,128,128,0.4);"></span>
+          <select id="colorIndex">
+            <option value="-1">Default</option>
+            <option value="0">Green</option>
+            <option value="1">Red</option>
+            <option value="2">Purple</option>
+            <option value="3">Orange</option>
+            <option value="4">Yellow</option>
+            <option value="5">White</option>
+            <option value="6">Blue</option>
+            <option value="7">Cyan</option>
+          </select>
+        </span>
+      </div>
+      <div class="row">
+        <label for="includeStart">Include OBS "Start" marker at 0:00</label>
+        <input type="checkbox" id="includeStart" />
+      </div>
+    </div>
+
+    <div class="section buttons">
+      <button id="scanNow">Scan project now</button>
+      <button id="clearLog" class="secondary" title="Clear the log panel">Clear log</button>
+      <button id="reset" class="secondary" title="Allow clips to be re-scanned and re-marked">Reset processed</button>
+    </div>
+
+    <div class="section">
+      <div id="log"></div>
+    </div>
+
+    <script src="./index.js"></script>
+  </body>
+</html>
